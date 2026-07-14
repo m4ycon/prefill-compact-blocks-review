@@ -1,4 +1,4 @@
-# PR 35558 prefill — analysis
+# PR 35558 prefill - analysis
 
 Analysis of Bitcoin Core [PR 35558](https://github.com/bitcoin/bitcoin/pull/35558)
 compact-block prefill, from bitcoind `debug.log` files.
@@ -17,11 +17,11 @@ logs/*.log  ->  debug_to_csv.py  ->  csv/*.csv  ->  notebooks
 
 ## Notebooks
 
-- **[rq_analysis.ipynb](rq_analysis.ipynb)** — research questions (RQs) on the prefilled receiver.
+- **[rq_analysis.ipynb](rq_analysis.ipynb)** - research questions (RQs) on the prefilled receiver.
 
 ## Log parser
 
 `debug_to_csv.py` turns a raw `debug.log` into two CSVs (per-block stats +
 send events). Full column-by-column reference:
 
-- **[debug_to_csv.md](debug_to_csv.md)** — parser docs, CSV schema, edge cases.
+- **[debug_to_csv.md](debug_to_csv.md)** - parser docs, CSV schema, edge cases.
