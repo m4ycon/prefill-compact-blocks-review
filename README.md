@@ -18,6 +18,14 @@ logs/*.log  ->  debug_to_csv.py  ->  csv/*.csv  ->  notebooks
 ## Notebooks
 
 - **[rq_analysis.ipynb](rq_analysis.ipynb)** - research questions (RQs) on the prefilled receiver.
+  - RQ1 - how effective was the prefill?
+  - RQ2 - how often is the prefill zero or full waste?
+  - RQ3 - where were the redundant txns already held?
+  - RQ4 - how often did the sender choose not to prefill?
+  - RQ5 - is the redundant waste worth it?
+- **[receiver_comparison.ipynb](receiver_comparison.ipynb)** - compares the prefilled receiver (node-B) against a normal, coinbase-only receiver (node-A stands in for the usual Core build most mainnet nodes run).
+  - RQ1 - Reconstruction time - prefilled vs normal
+  - RQ2 - Blocks reconstructed with no roundtrip
 
 ## Log parser
 
