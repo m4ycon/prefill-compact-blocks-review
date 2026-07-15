@@ -3,8 +3,10 @@
 Analysis of Bitcoin Core [PR 35558](https://github.com/bitcoin/bitcoin/pull/35558) compact-block prefill, from bitcoind `debug.log` files.
 
 **Current dataset:**
-- Timeframe: 2026-07-09T20:04:11.259201Z - 2026-07-14T22:56:08.359304Z
+- Timeframe: 2026-07-09T20:04:11.259201Z - 2026-07-15T23:01:58.609822Z
 - Nodes are running commit: **#9c3a0a5**
+
+For people who don't want to get too deep on it, I would recommend to take a look at RQ1.5 and RQ2.2.
 
 ## Nodes setup
 
