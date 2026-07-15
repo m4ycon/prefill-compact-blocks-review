@@ -3,6 +3,8 @@
 Analysis of Bitcoin Core [PR 35558](https://github.com/bitcoin/bitcoin/pull/35558)
 compact-block prefill, from bitcoind `debug.log` files.
 
+**Current dataset is from commit #9c3a0a5.**
+
 ## Nodes setup
 
 Both nodes are running on the same machine and with this PR binaries. Node-A is the sender and node-B is the receiver. Node-A is the "public" one and node-B is **only** connected to node-A, that way we make sure that node-B is only receiving prefilled txns from node-A and not from any other peer.
