@@ -6,7 +6,9 @@ Analysis of Bitcoin Core [PR 35558](https://github.com/bitcoin/bitcoin/pull/3555
 - Timeframe: 2026-07-09T20:04:11.259201Z - 2026-07-15T23:01:58.609822Z
 - Nodes are running commit: **#9c3a0a5**
 
-For people who don't want to get too deep on it, I would recommend to take a look at RQ1.5 and RQ2.2.
+For people **who don't want to get too deep** on it, I would recommend to take a look at RQ1.5 and RQ2.2.
+
+**Disclaimer**: yes, AI was used on the making of this repository, but all the research questions (RQs) elaborations came from my head -- I tried to get suggestions from AI, but they weren't interesting enough. I have re-written most of the texts (maybe all). About code, I reviewed it and it seems to be ok to the RQs, I'm not much of a python guy. Anyway the logs (and parsed CSVs) are in the repo if you want to do some extra analysis.
 
 ## Nodes setup
 
