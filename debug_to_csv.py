@@ -9,6 +9,10 @@ EXEC_DIR = os.path.dirname(os.path.abspath(__file__))
 TS = r"^(\S+)"
 HASH = r"([0-9a-f]{64})"
 
+# bitcoind logs its build on every startup, e.g.
+#   Bitcoin Core version v31.99.0-9c3a0a566670 (release build)
+RE_VERSION = re.compile(r"Bitcoin Core version v\S*?-([0-9a-f]{7,40})\b")
+
 RE_SAW = re.compile(TS + r".*Saw new (cmpctblock )?header hash=" + HASH)
 
 RE_CMPCT = re.compile(
@@ -35,8 +39,7 @@ RE_REDUNDANT = re.compile(
 
 RE_PREFILL_CB = re.compile(
     r"Prefilled CB \((\d+) bytes\) would use (\d+) additional TCP windows,\s+"
-    + r"non-prefilled CB \((\d+) bytes\) would use (\d+) additional TCP windows\.\s+"
-    + r"Window total: (\d+) bytes, Window available: (\d+) bytes"
+    + r"non-prefilled CB \((\d+) bytes\) would use (\d+) additional TCP windows\."
 )
 
 RE_SENDING = re.compile(
@@ -67,6 +70,7 @@ BLOCK_FIELDS = [
     "present_mempool_bytes",
     "present_extrapool_count",
     "present_extrapool_bytes",
+    "commit",
 ]
 
 # Per-send-event stats.
@@ -80,8 +84,7 @@ SEND_FIELDS = [
     "prefilled_cb_tcp_windows",
     "nonprefilled_cb_bytes",
     "nonprefilled_cb_tcp_windows",
-    "window_total_bytes",
-    "window_available_bytes",
+    "commit",
 ]
 
 
@@ -92,11 +95,13 @@ def parse(src_path):
     send_rows = []     # one dict per send event
     last_recon = None  # hash of most recent "Successfully reconstructed"
     pending_cb = None  # "Prefilled CB" stats awaiting the next Sending line
+    commit = ""        # build currently running; "" until the first version line
 
     def rec(h):
         if h not in records:
             records[h] = {f: "" for f in BLOCK_FIELDS}
             records[h]["block_hash"] = h
+            records[h]["commit"] = commit
             order.append(h)
         return records[h]
 
@@ -170,15 +175,19 @@ def parse(src_path):
                 row["sending_prefilled"] = "true" if kind == "prefilled" else "false"
                 row["sending_bytes"] = snd_b
                 row["sending_peer"] = peer_id
+                row["commit"] = commit
                 if cb is not None:
-                    (pf_b, pf_w, npf_b, npf_w, wt, wa) = cb
+                    (pf_b, pf_w, npf_b, npf_w) = cb
                     row["prefilled_cb_bytes"] = pf_b
                     row["prefilled_cb_tcp_windows"] = pf_w
                     row["nonprefilled_cb_bytes"] = npf_b
                     row["nonprefilled_cb_tcp_windows"] = npf_w
-                    row["window_total_bytes"] = wt
-                    row["window_available_bytes"] = wa
                 send_rows.append(row)
+                continue
+
+            m = RE_VERSION.search(line)
+            if m:
+                commit = m.group(1)
                 continue
 
     return [records[h] for h in order], send_rows
